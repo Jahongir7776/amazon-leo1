@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Leo Ultra - To'liq Ma'lumotnoma</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Momo+Trust+Display&family=Russo+One&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-accent: #e9ecef;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6c757d;
+            --border-color: #dee2e6;
+            --accent-color: #ff9900;
+            --accent-hover: #ff7700;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --code-bg: #f4f4f4;
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-accent: #21262d;
+            --text-primary: #e6edf3;
+            --text-secondary: #c9d1d9;
+            --text-muted: #8b949e;
+            --border-color: #30363d;
+            --accent-color: #ff9900;
+            --accent-hover: #ffb84d;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --code-bg: #161b22;
+        }
+        
+        body {
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            background: var(--accent-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 0;
+            border-bottom: 3px solid var(--accent-color);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-top: 15px;
+        }
+        
+        .section {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        
+        .section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h2::before {
+            content: '';
+            width: 6px;
+            height: 40px;
+            background: var(--accent-color);
+            border-radius: 3px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        ul {
+            list-style: none;
+            margin-left: 0;
+            margin-bottom: 25px;
+        }
+        
+        li {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            padding-left: 35px;
+            position: relative;
+            line-height: 1.8;
+        }
+        
+        li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .highlight-box {
+            background: var(--bg-accent);
+            border-left: 5px solid var(--accent-color);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-size: 1.05rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: var(--bg-accent);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .tech-spec {
+            background: var(--code-bg);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid var(--accent-color);
+            font-family: 'Geist', monospace;
+            font-weight: 500;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px 0;
+            border-top: 2px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+        
+        footer span {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .theme-toggle {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-toggle" onclick="toggleTheme()" title="Rejimni o'zgartirish">
+        <span id="theme-icon">🌙</span>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Amazon Leo Ultra</h1>
+            <p class="subtitle">To'liq ma'lumotnoma — texnik va tijoriy tahlil</p>
+        </header>
+
+        <div class="section">
+            <h2>1) Qisqacha xulosasi</h2>
+            <div class="highlight-box">
+                <p><strong>Amazon</strong> o'zining <strong>Project Kuiper</strong> loyihasini rasmiy ravishda <strong>Amazon Leo</strong> deb qayta-brend etdi va shu doirada <strong>Leo Ultra</strong> nomli enterprise darajadagi faza-array (phased-array) antennani taqdim etdi — u gigabit darajasidagi yuklab olish tezligi va yuqori yuborish (uplink) tezligini qo'llab-quvvatlaydi hamda <strong>AWS</strong> infratuzilmasiga to'g'ridan-to'g'ri ulanish imkoniyatlarini taklif etadi.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>2) Nima — Leo Ultra aynan nima?</h2>
+            <p><strong>Turi:</strong> Mijozga mo'ljallangan, to'liq-dupleks (simultaneous send+receive) faza-array antennasi.</p>
+            
+            <p><strong>Maqsad:</strong> Korxona, hukumat, telecom va yuqori talablarga ega real-vaqt ilovalar (masalan, AI infratuzilmasi, real-time video, telemeditsina, kritik tarmoqlar) uchun yuqori tezlik va past kechikish (low latency) ta'minlash.</p>
+            
+            <p><strong>O'lcham/variantlar:</strong> Leo oilasida uchta mijoz terminallari bor:</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Leo Nano</span>
+                    <p style="margin-top: 10px; font-size: 0.95rem;">Kichik hajmli</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Leo Pro</span>
+                    <p style="margin-top: 10px; font-size: 0.95rem;">O'rta hajmli</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Leo Ultra</span>
+                    <p style="margin-top: 10px; font-size: 0.95rem;">Flagship model</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3) Texnik xususiyatlar</h2>
+            
+            <h3>Asosiy tezliklar va imkoniyatlar</h3>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">1 Gbps</span>
+                    <span class="stat-label">Yuklab olish (downlink)</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">400 Mbps</span>
+                    <span class="stat-label">Yuborish (uplink)</span>
+                </div>
+            </div>
+
+            <div class="tech-spec">
+                <strong>Yuklab olish (downlink):</strong> gacha 1 Gbps — Amazon bu yuqori tezlikni rasmiy e'lonida ta'kidlagan.
+            </div>
+
+            <div class="tech-spec">
+                <strong>Yuborish (uplink):</strong> gacha 400 Mbps — Amazon bu qiymatni rasmiy e'lonida birinchi marta e'lon qildi.
+            </div>
+
+            <div class="tech-spec">
+                <strong>Full-duplex phased-array:</strong> Simultaneous send/receive funksiyasi orqali aloqani samarali va past kechikishli qiladi.
+            </div>
+
+            <div class="tech-spec">
+                <strong>Qurilish/ishonchlilik:</strong> Korxona darajasida ob-havo va ekstrem sharoitlarga moslanadigan, mustahkam korpus va sovutish yechimlari hisobga olingan dizayn.
+            </div>
+
+            <h3>Tarmoq va xavfsizlik</h3>
+
+            <div class="highlight-box">
+                <p><strong>Xususiy networking (Private Networking):</strong> Amazon Leo korxonalarga o'zlarining xususiy, shifrlangan tarmoqlarini yaratish imkonini beradi — bu ma'lumotlarni AWS va boshqa bulut tarmoqlariga bevosita bog'lashni osonlashtiradi.</p>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>AWS integratsiyasi:</strong> Amazon o'zining global infratuzilmasi (gateway stansiyalari, optik bog'lanishlar, AWS edge punktlari) bilan Leo tarmog'ini tight-integratsiya qilmoqda — bu ayniqsa AI va bulutli hisoblash yuklari uchun foydali bo'ladi.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4) Raqobat va taqqoslash</h2>
+            
+            <h3>Starlink bilan solishtirganda</h3>
+            <p>Leo Ultra manbalariga ko'ra <strong>1 Gbps/400 Mbps</strong> kabi ko'rsatkichlari hozirgi Starlink paketlarining ko'pincha taklif etadigan 100–400 Mbps oralig'idan yuqori; ammo SpaceX-ning kelasi avlod V3 uy-stasyonlari ham gigabit sinfiga chiqishni rejalashtirmoqda. Shunday qilib, Amazon tezlik va korporativ xususiyatlarda bevosita raqobatga kirishadi.</p>
+
+            <h3>Afzalliklari</h3>
+            <ul>
+                <li>AWS bilan bevosita integratsiya</li>
+                <li>Xususiy tarmoq imkoniyatlari</li>
+                <li>Korxona / hukumatga yo'naltirilgan preview dasturi</li>
+                <li>Amazon uchun strategik ustunlik</li>
+            </ul>
+
+            <h3>Cheklovlari</h3>
+            <ul>
+                <li>Tarmoq qamrovi va sig'imi (capacity) uchun Amazonning o'z orbital tarmog'i yetarli darajada joylanganiga bog'liq</li>
+                <li>Ko'p miqdorda sun'iy yo'ldosh launchlarini talab qiladi</li>
+                <li>Orbital chiqindilar masalasi paydo bo'lishi mumkin</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>5) Amazon Leo haqida asosiy ma'lumotlar</h2>
+            
+            <div class="highlight-box">
+                <p><strong>Rebranding:</strong> Project Kuiper endi rasmiy ravishda <strong>Amazon Leo</strong> deb nomlandi.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">3,236+</span>
+                    <span class="stat-label">LEO sun'iy yo'ldoshlar rejalashtirilgan</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">80+</span>
+                    <span class="stat-label">Missiyalar rejasi</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2026</span>
+                    <span class="stat-label">Tijoriy xizmat yili</span>
+                </div>
+            </div>
+
+            <p><strong>Preview va rollout:</strong> Amazon enterprise preview (tanlangan biznes mijozlar uchun sinov) dasturini e'lon qildi — korxonalar hozirgi vaqtda baholashga taklif etilmoqda; keng jamoatchilik uchun tijoriy xizmat 2026 yilda kengaytirilishi kutilmoqda.</p>
+        </div>
+
+        <div class="section">
+            <h2>6) AI infratuzilmasi uchun ahamiyati</h2>
+
+            <h3>Past kechikish + yuqori upload</h3>
+            <p>AI trening va inferensga bog'liq real-vaqt ma'lumot oqimlari (masalan, chekka (edge) qurilmalardan to'g'ridan-to'g'ri bulutga yuqori tezlikda ma'lumot yuborish) uchun <strong>400 Mbps uplink</strong> va <strong>1 Gbps down</strong> juda foydali.</p>
+
+            <h3>To'g'ri AWS ulanishi</h3>
+            <p>Model hosting, datacenter offloading va real-time inferensni AWS infratuzilmasi bilan yaqin aloqada amalga oshirish mumkin — bu esa AI servislari uchun kechikishni kamaytiradi va ma'lumotlar uzatishni soddalashtiradi.</p>
+
+            <h3>Xususiy tarmoq (Private networking)</h3>
+            <p>O'qitish yoki inferens paytida maxfiy ma'lumotlarni himoya qilish va joyida ma'lumot oqimini boshqarish imkonini beradi — AI bo'yicha korporativ talablar uchun muhim.</p>
+        </div>
+
+        <div class="section">
+            <h2>7) Amaliy foydalanish holatlari</h2>
+            
+            <div class="highlight-box">
+                <span class="badge">Energetika</span>
+                <span class="badge">Aviatsiya</span>
+                <span class="badge">Telekom</span>
+                <span class="badge">AI/ML</span>
+                <span class="badge">Sog'liqni saqlash</span>
+            </div>
+
+            <ul>
+                <li><strong>Uzoq yoki qiyin sharoitdagi ma'lumot markazlari:</strong> neft-gaz, cho'l, dengiz platformalari, minerallar qazib olish joylari</li>
+                
+                <li><strong>Aerospace va aviatsiya / samolyotlarda yuqori tezlikli Wi-Fi:</strong> JetBlue ham Amazon Leo bilan hamkorlik e'lon qilgan misol mavjud</li>
+                
+                <li><strong>Mobil tarmoqlarni kengaytirish / backup:</strong> telekom operatorlar tarmoqlarining ortiqcha talabidan himoya qilish yoki qoplanmagan hududlarga xizmat ko'rsatish</li>
+                
+                <li><strong>AI edge→cloud pipeline:</strong> chekka qurilmalar real-vaqt ma'lumot yuborib, bulutda model inferensini bajarish</li>
+                
+                <li><strong>Telemeditsina:</strong> real-vaqt tibbiy maslahat va diagnostika</li>
+                
+                <li><strong>Kritik tarmoqlar:</strong> hukumat va mudofaa sohalari uchun xavfsiz aloqa</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>8) Narx, mavjudlik va yetkazib berish</h2>
+
+            <div class="tech-spec">
+                <strong>Narx:</strong> Amazon hozircha Leo Ultra uchun rasmiy narxni e'lon qilmagan. Manbalar narx haqida ma'lumot yo'qligini qayd etadi.
+            </div>
+
+            <div class="tech-spec">
+                <strong>Mavjudlik:</strong> Enterprise preview dasturi hozir boshlanmoqda (tanlangan biznes mijozlari bilan sinov); keng tijoriy chiqarish 2026 yilga mo'ljallangan. Aniqliklar Amazonning keyingi e'lonlariga bog'liq.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>9) Imkoniyatlar va xavf-xatarlar</h2>
+
+            <h3>Imkoniyatlar</h3>
+            <div class="highlight-box">
+                <p>AWS bilan chuqur integratsiya va xususiy networking yengil yoki yuqori talabli korxonalarga tez yechim beradi. Bu global miqyosda bulut xizmatlariga kirish imkoniyatini kengaytiradi va AI/ML workloadlar uchun yangi imkoniyatlar ochadi.</p>
+            </div>
+
+            <h3>Xavf-xatarlar</h3>
+            <ul>
+                <li><strong>Orbital chiqindilar va to'qnashuv xavfi:</strong> yuzlab va minglab sun'iy yo'ldoshlar orbitaga chiqarilganda to'qnashuv va kosmik chiqindilar muammosi kuchayadi (jamoatchilik va ba'zi ekspertlar bunga e'tibor qaratmoqda)</li>
+                
+                <li><strong>Sig'im/kapasitet cheklovlari:</strong> birinchi bosqichda cheklangan qamrov va hisoblash sig'imi yuzasidan cheklanish bo'lishi mumkin; Amazon missiyalar va qo'shimcha sun'iy yo'ldoshlarni ishga tushirishi shart</li>
+                
+                <li><strong>Regulyator/mahalliy ruxsatlar:</strong> har bir mamlakatda spektr va yer-stansiyalar uchun ruxsat va regulyator talablar mavjud; bu rolloutni sekinlashtirishi mumkin</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>10) Kutilayotgan savollar</h2>
+
+            <h3>Qanday qilib Leo Ultra AWS bilan bog'lanadi?</h3>
+            <p>Amazonning global gateway stansiyalari va fiber punktlari orqali bevosita, private peering va dedicated tunnellarga ega bo'lish imkoniyati mavjud.</p>
+
+            <h3>Qanday xavfsizlik kafolatlari mavjud?</h3>
+            <p>Amazon xususiy networking va shifrlash imkoniyatlarini ta'kidlamoqda, ammo to'liq xavfsizlik detallari va sertifikatlar (FIPS, FedRAMP kabi) haqida Amazonning kelgusidagi ma'lumotlari asosida tekshirilishi kerak.</p>
+
+            <h3>Qachon keng jamoatchilik foydalanishi mumkin?</h3>
+            <p>Amazon 2026 yilda kengayishni maqsad qilgan, biroq aniq sanalar va hududlar Amazonning kelgusidagi e'lonlariga bog'liq.</p>
+        </div>
+
+        <div class="section">
+            <h2>11) Tavsiyalar</h2>
+            <p style="font-style: italic; color: var(--text-muted); margin-bottom: 20px;">Agar siz CIO, AI infra yetakchisi yoki loyiha boshqaruvchisiz:</p>
+
+            <ul>
+                <li><strong>Pilot dasturga yoziling:</strong> Agar siz korxona vakili bo'lsangiz va yuqori tezlik va past kechikishli bog'lanish sizga kerak bo'lsa, Amazonning enterprise preview dasturiga murojaat qilishni ko'rib chiqing — bu sizga real foydalanish sharoitida sinash imkonini beradi</li>
+                
+                <li><strong>AWS integratsiya rejasi tuzing:</strong> Leo orqali keladigan trafik uchun VPC, Direct Connect/Transit Gateway va xavfsizlik siyosatlarini oldindan rejalashtiring</li>
+                
+                <li><strong>Regulyator va spektr talablarini tekshiring:</strong> Mahalliy ruxsatlar, antenna joylashuvi va import-eksport talablarini aniqlang</li>
+                
+                <li><strong>Zaxira rejasi:</strong> Sun'iy yo'ldosh tarmog'i qoplamasi yoki sig'im masalalari yuzasidan an'anaviy tarmoq zaxiralarini (MPLS/4G/5G) saqlang</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>12) Eng muhim manbalar</h2>
+            <ul>
+                <li>Amazon rasmiy press/blog — Amazon Leo terminal lineup va Leo Ultra</li>
+                <li>The Verge — tahliliy maqola (taqqoslash, sanoat konteksti)</li>
+                <li>Bloomberg — biznes yoritilishi (preview va tijorat rejasi)</li>
+                <li>Tom's Hardware — texnik tafsilotlar</li>
+                <li>GeekWire — sanoat tahlili</li>
+                <li>Gadgets360 — mahsulot sharhlari</li>
+                <li>SatelliteToday — sun'iy yo'ldosh sanoati nuqtai nazari</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Yakuniy fikr</h2>
+            <div class="highlight-box">
+                <p><strong>Leo Ultra</strong> — Amazonning korporativ va AI-yo'nalishli mijozlar uchun mo'ljallangan, gigabit sinfidagi faza-array antennasi bo'lib, AWS bilan qattiq integratsiyani va xususiy tarmoqlarni taklif etadi. Bu Sun'iy Yo'ldosh Internet bozorida (xususan Starlink bilan) qizg'in raqobatni kuchaytiradi, lekin real-dunyo qamrovi, sig'im va orbital boshqaruv kabi muhim masalalar Amazon uchun davom etayotgan sinovlar va launchlar natijasida hal etiladi.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© <span>Jahongir Dev</span> 2024 — Barcha huquqlar himoyalangan</p>
+        </footer>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            const currentTheme = html.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                html.removeAttribute('data-theme');
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        
+        // Load saved theme
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+            }
+        });
+    </script>
+</body>
+</html>
